@@ -1,0 +1,1399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Muhammad Awais Arif — UI/UX Designer</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #F5F2EC;
+    --bg2: #ECEAE3;
+    --ink: #1A1814;
+    --ink2: #5C5A55;
+    --ink3: #9A9790;
+    --accent: #C8453A;
+    --accent2: #E8B84B;
+    --white: #FAFAF8;
+    --card: #FAFAF8;
+    --border: rgba(26,24,20,0.10);
+    --border2: rgba(26,24,20,0.06);
+    --r: 16px;
+    --r2: 10px;
+    --font-display: 'Syne', sans-serif;
+    --font-body: 'DM Sans', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font-body);
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 3rem;
+    background: rgba(245,242,236,0.88);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border2);
+  }
+  .nav-logo {
+    font-family: var(--font-display);
+    font-weight: 700; font-size: 1.1rem; letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+  .nav-logo span { color: var(--accent); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.85rem; font-weight: 500; color: var(--ink2);
+    text-decoration: none; letter-spacing: 0.03em;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+  .nav-cta {
+    background: var(--ink); color: var(--bg) !important;
+    padding: 0.5rem 1.2rem; border-radius: 100px;
+    transition: background 0.2s !important;
+  }
+  .nav-cta:hover { background: var(--accent) !important; color: var(--bg) !important; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-top: 80px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-left {
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 4rem 3rem 4rem 4rem;
+  }
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    font-size: 0.75rem; font-weight: 500; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--accent);
+    margin-bottom: 1.5rem;
+  }
+  .hero-tag::before {
+    content: '';
+    width: 24px; height: 2px; background: var(--accent);
+    display: block;
+  }
+  .hero-name {
+    font-family: var(--font-display);
+    font-size: clamp(3rem, 6vw, 5.5rem);
+    font-weight: 800; line-height: 0.92;
+    letter-spacing: -0.04em;
+    color: var(--ink);
+    margin-bottom: 0.2rem;
+  }
+  .hero-name .line2 { color: var(--accent); }
+  .hero-desc {
+    font-size: 1.05rem; color: var(--ink2); font-weight: 300;
+    max-width: 420px; margin: 1.8rem 0 2.5rem;
+    line-height: 1.75;
+  }
+  .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--ink); color: var(--bg);
+    padding: 0.85rem 1.8rem; border-radius: 100px;
+    text-decoration: none; font-size: 0.9rem; font-weight: 500;
+    letter-spacing: 0.01em;
+    transition: background 0.2s, transform 0.15s;
+    display: inline-flex; align-items: center; gap: 0.5rem;
+  }
+  .btn-primary:hover { background: var(--accent); transform: translateY(-1px); }
+  .btn-outline {
+    border: 1.5px solid var(--border); color: var(--ink);
+    padding: 0.85rem 1.8rem; border-radius: 100px;
+    text-decoration: none; font-size: 0.9rem; font-weight: 500;
+    transition: border-color 0.2s, transform 0.15s;
+    display: inline-flex; align-items: center; gap: 0.5rem;
+  }
+  .btn-outline:hover { border-color: var(--ink); transform: translateY(-1px); }
+
+  .hero-stats {
+    display: flex; gap: 2.5rem; margin-top: 3rem;
+    padding-top: 2rem; border-top: 1px solid var(--border2);
+  }
+  .stat-num {
+    font-family: var(--font-display);
+    font-size: 2rem; font-weight: 800; color: var(--ink);
+  }
+  .stat-label { font-size: 0.78rem; color: var(--ink3); margin-top: 0.1rem; }
+
+  .hero-right {
+    background: var(--bg2);
+    position: relative; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .hero-visual {
+    position: relative; width: 100%; height: 100%;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .float-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--r);
+    padding: 1.2rem 1.5rem;
+    position: absolute;
+    animation: floatY 4s ease-in-out infinite;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.07);
+    max-width: 220px;
+  }
+  .float-card:nth-child(2) { animation-delay: -1.5s; }
+  .float-card:nth-child(3) { animation-delay: -3s; }
+  @keyframes floatY {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-12px); }
+  }
+  .fc-label { font-size: 0.68rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink3); margin-bottom: 0.5rem; }
+  .fc-main { font-family: var(--font-display); font-size: 1.1rem; font-weight: 700; color: var(--ink); }
+  .fc-sub { font-size: 0.8rem; color: var(--ink2); margin-top: 0.2rem; }
+  .fc-bar { height: 4px; border-radius: 2px; background: var(--bg2); margin-top: 0.8rem; overflow: hidden; }
+  .fc-fill { height: 100%; border-radius: 2px; background: var(--accent2); }
+  .fc-chips { display: flex; gap: 0.4rem; flex-wrap: wrap; margin-top: 0.6rem; }
+  .chip {
+    font-size: 0.7rem; font-weight: 500; padding: 0.25rem 0.6rem;
+    border-radius: 100px; background: var(--bg2); color: var(--ink2);
+  }
+  .chip.red { background: rgba(200,69,58,0.12); color: var(--accent); }
+  .center-blob {
+    width: 220px; height: 220px; border-radius: 50%;
+    background: var(--accent);
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column;
+    font-family: var(--font-display);
+    color: white;
+    box-shadow: 0 24px 80px rgba(200,69,58,0.3);
+  }
+  .blob-init { font-size: 2.5rem; font-weight: 800; letter-spacing: -0.05em; }
+  .blob-role { font-size: 0.72rem; font-weight: 500; letter-spacing: 0.08em; opacity: 0.8; margin-top: 0.2rem; }
+  .card-top { top: 18%; left: 6%; }
+  .card-right { top: 30%; right: 4%; }
+  .card-bottom { bottom: 16%; left: 10%; }
+
+  /* SCROLL INDICATOR */
+  .scroll-ind {
+    position: absolute; bottom: 2.5rem; left: 50%;
+    transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+    color: var(--ink3); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase;
+    animation: fadeUp 2s ease infinite;
+  }
+  .scroll-ind::after {
+    content: '';
+    width: 1px; height: 36px;
+    background: linear-gradient(to bottom, var(--ink3), transparent);
+  }
+  @keyframes fadeUp {
+    0%, 100% { opacity: 0.4; } 50% { opacity: 1; }
+  }
+
+  /* SECTIONS */
+  section { padding: 6rem 4rem; }
+  .section-tag {
+    font-size: 0.72rem; font-weight: 500; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--accent);
+    display: flex; align-items: center; gap: 0.6rem;
+    margin-bottom: 1rem;
+  }
+  .section-tag::before { content: ''; width: 20px; height: 2px; background: var(--accent); }
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 800; letter-spacing: -0.03em; line-height: 1;
+    color: var(--ink); margin-bottom: 3rem;
+  }
+  .section-title em { font-style: italic; font-weight: 400; color: var(--accent); }
+
+  /* ABOUT */
+  #about {
+    background: var(--white);
+    display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center;
+  }
+  .about-text p { color: var(--ink2); line-height: 1.8; margin-bottom: 1rem; font-size: 1.02rem; }
+  .skills-grid { display: flex; flex-direction: column; gap: 0.8rem; margin-top: 1.5rem; }
+  .skill-row { display: flex; flex-direction: column; gap: 0.3rem; }
+  .skill-meta { display: flex; justify-content: space-between; font-size: 0.82rem; }
+  .skill-name { font-weight: 500; color: var(--ink); }
+  .skill-pct { color: var(--ink3); }
+  .skill-track { height: 3px; background: var(--bg2); border-radius: 2px; overflow: hidden; }
+  .skill-fill { height: 100%; border-radius: 2px; background: var(--accent); transition: width 1s ease; }
+  .about-right { position: relative; }
+  .edu-card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--r);
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+    transition: transform 0.2s;
+  }
+  .edu-card:hover { transform: translateX(6px); }
+  .edu-year { font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink3); margin-bottom: 0.4rem; }
+  .edu-degree { font-family: var(--font-display); font-weight: 700; font-size: 1rem; color: var(--ink); }
+  .edu-school { font-size: 0.85rem; color: var(--ink2); margin-top: 0.2rem; }
+  .edu-gpa {
+    display: inline-block; margin-top: 0.6rem;
+    font-size: 0.75rem; font-weight: 600; padding: 0.2rem 0.7rem;
+    background: rgba(200,69,58,0.1); color: var(--accent);
+    border-radius: 100px;
+  }
+
+  /* PROJECTS */
+  #projects { background: var(--bg); }
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 1.5rem;
+  }
+  .project-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--r);
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.25s, box-shadow 0.25s;
+    position: relative;
+  }
+  .project-card:hover { transform: translateY(-6px); box-shadow: 0 20px 60px rgba(0,0,0,0.1); }
+  .project-thumb {
+    height: 200px;
+    position: relative; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .project-thumb svg { width: 100%; height: 100%; }
+  .project-badge {
+    position: absolute; top: 1rem; right: 1rem;
+    font-size: 0.68rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase;
+    padding: 0.3rem 0.7rem; border-radius: 100px;
+    background: var(--card); color: var(--ink2);
+    border: 1px solid var(--border);
+  }
+  .project-body { padding: 1.5rem; }
+  .project-title { font-family: var(--font-display); font-weight: 700; font-size: 1.15rem; color: var(--ink); margin-bottom: 0.4rem; }
+  .project-desc { font-size: 0.88rem; color: var(--ink2); line-height: 1.7; margin-bottom: 1rem; }
+  .project-tags { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+  .tag {
+    font-size: 0.72rem; font-weight: 500; padding: 0.22rem 0.65rem;
+    border-radius: 100px; background: var(--bg2); color: var(--ink2);
+    border: 1px solid var(--border2);
+  }
+  .project-arrow {
+    position: absolute; bottom: 1.3rem; right: 1.5rem;
+    width: 32px; height: 32px; border-radius: 50%;
+    background: var(--ink); color: var(--bg);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .project-card:hover .project-arrow { background: var(--accent); transform: rotate(45deg); }
+
+  /* PROCESS */
+  #process {
+    background: var(--ink);
+    color: var(--bg);
+  }
+  #process .section-tag { color: var(--accent2); }
+  #process .section-tag::before { background: var(--accent2); }
+  #process .section-title { color: var(--bg); }
+  .process-steps {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 2px;
+    border-radius: var(--r); overflow: hidden;
+  }
+  .step {
+    background: rgba(255,255,255,0.04);
+    padding: 2rem 1.5rem;
+    position: relative;
+    transition: background 0.2s;
+    cursor: default;
+  }
+  .step:hover { background: rgba(255,255,255,0.08); }
+  .step-num {
+    font-family: var(--font-display);
+    font-size: 3.5rem; font-weight: 800;
+    color: rgba(255,255,255,0.07);
+    line-height: 1; margin-bottom: 1rem;
+    letter-spacing: -0.05em;
+  }
+  .step-icon {
+    width: 36px; height: 36px; border-radius: 10px;
+    background: var(--accent); display: flex; align-items: center; justify-content: center;
+    margin-bottom: 1rem; font-size: 1.1rem;
+  }
+  .step-title {
+    font-family: var(--font-display);
+    font-weight: 700; font-size: 1rem; color: var(--bg);
+    margin-bottom: 0.5rem;
+  }
+  .step-desc { font-size: 0.83rem; color: rgba(245,242,236,0.55); line-height: 1.7; }
+
+  /* TOOLS */
+  #tools { background: var(--white); }
+  .tools-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 1rem;
+  }
+  .tool-card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--r2);
+    padding: 1.4rem 1rem;
+    text-align: center;
+    transition: transform 0.2s, border-color 0.2s;
+    cursor: default;
+  }
+  .tool-card:hover { transform: translateY(-4px); border-color: var(--accent); }
+  .tool-icon { font-size: 2rem; margin-bottom: 0.6rem; }
+  .tool-name { font-family: var(--font-display); font-weight: 700; font-size: 0.9rem; color: var(--ink); }
+  .tool-cat { font-size: 0.72rem; color: var(--ink3); margin-top: 0.15rem; }
+
+  /* CONTACT */
+  #contact {
+    background: var(--bg);
+    display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start;
+  }
+  .contact-left {}
+  .contact-intro { font-size: 1rem; color: var(--ink2); line-height: 1.8; margin-bottom: 2rem; }
+  .contact-links { display: flex; flex-direction: column; gap: 0.8rem; }
+  .contact-link {
+    display: flex; align-items: center; gap: 1rem;
+    padding: 0.9rem 1.2rem;
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: var(--r2);
+    text-decoration: none; color: var(--ink);
+    font-size: 0.9rem; font-weight: 500;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .contact-link:hover { border-color: var(--accent); transform: translateX(4px); }
+  .contact-link-icon {
+    width: 32px; height: 32px; border-radius: 8px;
+    background: var(--bg2); display: flex; align-items: center; justify-content: center;
+    font-size: 1rem;
+  }
+  .contact-right {}
+  .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+  .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+  .form-label { font-size: 0.8rem; font-weight: 500; color: var(--ink2); letter-spacing: 0.03em; }
+  .form-input, .form-textarea {
+    font-family: var(--font-body);
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: var(--r2); padding: 0.75rem 1rem;
+    font-size: 0.9rem; color: var(--ink);
+    outline: none; resize: none;
+    transition: border-color 0.2s;
+  }
+  .form-input:focus, .form-textarea:focus { border-color: var(--accent); }
+  .form-textarea { height: 110px; }
+  .form-submit {
+    background: var(--ink); color: var(--bg);
+    border: none; border-radius: 100px;
+    padding: 0.85rem 2rem; font-family: var(--font-body);
+    font-size: 0.9rem; font-weight: 500; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    transition: background 0.2s, transform 0.15s;
+    align-self: flex-start;
+  }
+  .form-submit:hover { background: var(--accent); transform: translateY(-1px); }
+
+  /* FOOTER */
+  footer {
+    background: var(--ink); color: var(--bg);
+    padding: 2rem 4rem;
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: 0.82rem; color: rgba(245,242,236,0.4);
+  }
+  .footer-logo { font-family: var(--font-display); font-weight: 800; font-size: 1rem; color: var(--bg); }
+  .footer-logo span { color: var(--accent); }
+
+  /* MODAL */
+  .modal-overlay {
+    position: fixed; inset: 0; z-index: 200;
+    background: rgba(20,18,15,0.7);
+    display: flex; align-items: center; justify-content: center;
+    padding: 2rem;
+    opacity: 0; pointer-events: none; transition: opacity 0.25s;
+    backdrop-filter: blur(4px);
+  }
+  .modal-overlay.open { opacity: 1; pointer-events: all; }
+  .modal {
+    background: var(--card);
+    border-radius: var(--r);
+    max-width: 700px; width: 100%;
+    max-height: 85vh; overflow-y: auto;
+    border: 1px solid var(--border);
+    transform: translateY(20px); transition: transform 0.25s;
+  }
+  .modal-overlay.open .modal { transform: translateY(0); }
+  .modal-header {
+    padding: 1.8rem 2rem 1.2rem;
+    border-bottom: 1px solid var(--border2);
+    display: flex; justify-content: space-between; align-items: flex-start;
+  }
+  .modal-title { font-family: var(--font-display); font-weight: 800; font-size: 1.4rem; color: var(--ink); }
+  .modal-close {
+    width: 32px; height: 32px; border-radius: 50%;
+    background: var(--bg2); border: none; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem; color: var(--ink2);
+    transition: background 0.2s;
+  }
+  .modal-close:hover { background: var(--accent); color: white; }
+  .modal-body { padding: 1.8rem 2rem; }
+  .modal-screen {
+    border-radius: var(--r2); overflow: hidden;
+    margin-bottom: 1.5rem; border: 1px solid var(--border);
+    height: 300px; display: flex; align-items: center; justify-content: center;
+  }
+  .modal-screen svg { width: 100%; height: 100%; }
+  .modal-desc { font-size: 0.95rem; color: var(--ink2); line-height: 1.8; margin-bottom: 1.2rem; }
+  .modal-outcomes h4 {
+    font-family: var(--font-display); font-weight: 700; font-size: 0.95rem;
+    margin-bottom: 0.6rem; color: var(--ink);
+  }
+  .modal-outcomes ul { list-style: none; display: flex; flex-direction: column; gap: 0.4rem; }
+  .modal-outcomes li {
+    font-size: 0.88rem; color: var(--ink2);
+    display: flex; gap: 0.5rem;
+  }
+  .modal-outcomes li::before { content: '→'; color: var(--accent); flex-shrink: 0; }
+
+  /* CURSOR */
+  .cursor-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--accent);
+    position: fixed; pointer-events: none; z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: width 0.2s, height 0.2s;
+  }
+  .cursor-ring {
+    width: 36px; height: 36px; border-radius: 50%;
+    border: 1.5px solid rgba(200,69,58,0.4);
+    position: fixed; pointer-events: none; z-index: 9998;
+    transform: translate(-50%, -50%);
+    transition: transform 0.12s linear, width 0.2s, height 0.2s, opacity 0.2s;
+  }
+  body:hover .cursor-dot { opacity: 1; }
+
+  /* SCROLL ANIMATIONS */
+  .reveal {
+    opacity: 0; transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-right { display: none; }
+    .hero-left { padding: 3rem 1.5rem; }
+    section { padding: 4rem 1.5rem; }
+    #about, #contact { grid-template-columns: 1fr; gap: 2.5rem; }
+    .process-steps { grid-template-columns: 1fr 1fr; }
+    footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor-dot" id="cd"></div>
+<div class="cursor-ring" id="cr"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Awais<span>.</span></div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#tools">Skills</a></li>
+    <li><a href="#contact" class="nav-cta">Hire Me</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-left">
+    <div class="hero-tag">UI/UX Designer & Prototyper</div>
+    <h1 class="hero-name">
+      Muhammad<br>
+      <span class="line2">Awais Arif</span>
+    </h1>
+    <p class="hero-desc">
+      Crafting intuitive digital experiences where thoughtful design meets real human needs — from wireframes to polished, interactive prototypes.
+    </p>
+    <div class="hero-btns">
+      <a href="#projects" class="btn-primary">View Projects →</a>
+      <a href="#contact" class="btn-outline">Let's Talk</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">7+</div>
+        <div class="stat-label">Projects Built</div>
+      </div>
+      <div>
+        <div class="stat-num">3.50</div>
+        <div class="stat-label">CGPA / 4.00</div>
+      </div>
+      <div>
+        <div class="stat-num">2+</div>
+        <div class="stat-label">Years Design Study</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-visual">
+      <!-- Floating card 1 -->
+      <div class="float-card card-top">
+        <div class="fc-label">Current Project</div>
+        <div class="fc-main">E-Canteen System</div>
+        <div class="fc-sub">UI/UX · Figma</div>
+        <div class="fc-bar"><div class="fc-fill" style="width:80%"></div></div>
+      </div>
+      <!-- Center blob -->
+      <div class="center-blob">
+        <div class="blob-init">MAA</div>
+        <div class="blob-role">UI/UX Designer</div>
+      </div>
+      <!-- Floating card 2 -->
+      <div class="float-card card-right">
+        <div class="fc-label">Core Tools</div>
+        <div class="fc-chips">
+          <span class="chip red">Figma</span>
+          <span class="chip">HCI</span>
+          <span class="chip">Prototyping</span>
+          <span class="chip">Python</span>
+        </div>
+      </div>
+      <!-- Floating card 3 -->
+      <div class="float-card card-bottom">
+        <div class="fc-label">Based In</div>
+        <div class="fc-main">📍 Islamabad, PK</div>
+        <div class="fc-sub">Available for Internships</div>
+      </div>
+    </div>
+    <div class="scroll-ind">Scroll</div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-text reveal">
+    <div class="section-tag">About Me</div>
+    <h2 class="section-title">Design that <em>thinks</em></h2>
+    <p>I'm a 4th-semester Software Engineering student at Air University, Islamabad — where I blend technical depth with a designer's eye. My passion lives at the intersection of Human-Computer Interaction, visual design, and emerging AI tools.</p>
+    <p>I believe great UX is invisible. Every button placement, every micro-interaction, every spacing choice is a decision that either adds friction or removes it. I sweat those details.</p>
+    <div class="skills-grid" id="skills-grid">
+      <div class="skill-row">
+        <div class="skill-meta"><span class="skill-name">Figma (Prototyping & HCI)</span><span class="skill-pct">90%</span></div>
+        <div class="skill-track"><div class="skill-fill" style="width:0" data-w="90"></div></div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-meta"><span class="skill-name">Interaction Design</span><span class="skill-pct">82%</span></div>
+        <div class="skill-track"><div class="skill-fill" style="width:0" data-w="82"></div></div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-meta"><span class="skill-name">Visual Hierarchy & Typography</span><span class="skill-pct">78%</span></div>
+        <div class="skill-track"><div class="skill-fill" style="width:0" data-w="78"></div></div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-meta"><span class="skill-name">HTML & CSS</span><span class="skill-pct">72%</span></div>
+        <div class="skill-track"><div class="skill-fill" style="width:0" data-w="72"></div></div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-meta"><span class="skill-name">Python / C++ / C#</span><span class="skill-pct">68%</span></div>
+        <div class="skill-track"><div class="skill-fill" style="width:0" data-w="68"></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="about-right reveal reveal-delay-2">
+    <div class="section-tag">Education</div>
+    <h2 class="section-title" style="font-size:1.8rem; margin-bottom:1.5rem;">Academic Background</h2>
+    <div class="edu-card">
+      <div class="edu-year">Sep 2024 – Present</div>
+      <div class="edu-degree">B.Sc. Software Engineering</div>
+      <div class="edu-school">Air University Main Campus, Islamabad</div>
+      <span class="edu-gpa">CGPA 3.50 / 4.00</span>
+    </div>
+    <div class="edu-card">
+      <div class="edu-year">Nov 2021 – Aug 2023</div>
+      <div class="edu-degree">Higher Secondary (Intermediate)</div>
+      <div class="edu-school">Fazaia Intermediate College E9, Islamabad</div>
+      <span class="edu-gpa">971 / 1100 — 88.2%</span>
+    </div>
+    <div class="edu-card">
+      <div class="edu-year">Nov 2019 – Oct 2021</div>
+      <div class="edu-degree">Secondary School Certificate (Matric)</div>
+      <div class="edu-school">Fazaia Intermediate College E9, Islamabad</div>
+      <span class="edu-gpa">989 / 1100 — 89.9%</span>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-tag reveal">Selected Work</div>
+  <h2 class="section-title reveal">Projects that <em>ship</em></h2>
+  <div class="projects-grid">
+
+    <!-- Card 1 -->
+    <div class="project-card reveal" onclick="openModal('ecanteen')">
+      <div class="project-thumb" style="background:#FFF0EE;">
+        <svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg">
+          <rect x="30" y="20" width="340" height="160" rx="12" fill="#fff" stroke="#eee" stroke-width="1"/>
+          <rect x="30" y="20" width="340" height="36" rx="12" fill="#C8453A"/>
+          <rect x="30" y="44" width="340" height="12" fill="#C8453A"/>
+          <text x="50" y="42" fill="white" font-size="11" font-family="sans-serif" font-weight="600">🍽️  E-Canteen System</text>
+          <rect x="50" y="72" width="80" height="70" rx="8" fill="#FFF0EE"/>
+          <rect x="56" y="78" width="68" height="42" rx="6" fill="#F5B8B2"/>
+          <text x="64" y="128" fill="#C8453A" font-size="9" font-family="sans-serif">Biryani</text>
+          <text x="64" y="140" fill="#888" font-size="8" font-family="sans-serif">Rs. 180</text>
+          <rect x="148" y="72" width="80" height="70" rx="8" fill="#FFF0EE"/>
+          <rect x="154" y="78" width="68" height="42" rx="6" fill="#F5D0B2"/>
+          <text x="162" y="128" fill="#C8453A" font-size="9" font-family="sans-serif">Burger</text>
+          <text x="162" y="140" fill="#888" font-size="8" font-family="sans-serif">Rs. 220</text>
+          <rect x="246" y="72" width="80" height="70" rx="8" fill="#FFF0EE"/>
+          <rect x="252" y="78" width="68" height="42" rx="6" fill="#B2D4F5"/>
+          <text x="260" y="128" fill="#C8453A" font-size="9" font-family="sans-serif">Juice</text>
+          <text x="260" y="140" fill="#888" font-size="8" font-family="sans-serif">Rs. 80</text>
+          <rect x="310" y="155" width="48" height="14" rx="7" fill="#C8453A"/>
+          <text x="318" y="165" fill="white" font-size="8" font-family="sans-serif">Checkout</text>
+        </svg>
+      </div>
+      <span class="project-badge">UI/UX</span>
+      <div class="project-body">
+        <div class="project-title">E-Canteen System</div>
+        <div class="project-desc">Digital canteen ordering interface applying HCI principles — seamless journey from menu browsing to checkout.</div>
+        <div class="project-tags">
+          <span class="tag">Figma</span><span class="tag">HCI</span><span class="tag">Prototyping</span>
+        </div>
+        <div class="project-arrow">→</div>
+      </div>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="project-card reveal reveal-delay-1" onclick="openModal('tutorly')">
+      <div class="project-thumb" style="background:#EEFAF4;">
+        <svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg">
+          <rect x="140" y="10" width="120" height="180" rx="16" fill="#fff" stroke="#ddd" stroke-width="1"/>
+          <rect x="140" y="10" width="120" height="38" rx="16" fill="#1D9E75"/>
+          <rect x="140" y="36" width="120" height="12" fill="#1D9E75"/>
+          <text x="162" y="32" fill="white" font-size="10" font-family="sans-serif" font-weight="600">Tutorly</text>
+          <rect x="152" y="58" width="96" height="28" rx="8" fill="#EEFAF4"/>
+          <text x="162" y="77" fill="#1D9E75" font-size="10" font-family="sans-serif">📚 Browse Tutors</text>
+          <rect x="152" y="94" width="96" height="28" rx="8" fill="#EEFAF4"/>
+          <text x="162" y="113" fill="#1D9E75" font-size="10" font-family="sans-serif">📅 Schedule</text>
+          <rect x="152" y="130" width="96" height="28" rx="8" fill="#1D9E75"/>
+          <text x="162" y="149" fill="white" font-size="10" font-family="sans-serif">Start Learning</text>
+          <circle cx="200" cy="175" r="3" fill="#1D9E75"/>
+          <circle cx="212" cy="175" r="3" fill="#ddd"/>
+          <circle cx="224" cy="175" r="3" fill="#ddd"/>
+        </svg>
+      </div>
+      <span class="project-badge">Mobile App</span>
+      <div class="project-body">
+        <div class="project-title">Tutorly Mobile App</div>
+        <div class="project-desc">Interactive mobile app prototype with intuitive navigation flows and polished visual hierarchy for a tutoring platform.</div>
+        <div class="project-tags">
+          <span class="tag">Figma</span><span class="tag">UI/UX</span><span class="tag">Mobile</span>
+        </div>
+        <div class="project-arrow">→</div>
+      </div>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="project-card reveal reveal-delay-2" onclick="openModal('pawsom')">
+      <div class="project-thumb" style="background:#FFF8EE;">
+        <svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg">
+          <rect x="30" y="15" width="340" height="170" rx="10" fill="#fff" stroke="#eee"/>
+          <rect x="30" y="15" width="340" height="40" fill="#E8B84B" rx="10"/>
+          <rect x="30" y="40" width="340" height="15" fill="#E8B84B"/>
+          <text x="50" y="40" fill="white" font-size="12" font-family="sans-serif" font-weight="700">🐾 Pawsom</text>
+          <text x="270" y="40" fill="white" font-size="9" font-family="sans-serif">Services  About  Contact</text>
+          <text x="50" y="80" fill="#1A1814" font-size="13" font-family="sans-serif" font-weight="700">Premium Pet Care</text>
+          <text x="50" y="96" fill="#888" font-size="9" font-family="sans-serif">Grooming · Boarding · Vet Consultations</text>
+          <rect x="50" y="108" width="70" height="18" rx="9" fill="#E8B84B"/>
+          <text x="62" y="120" fill="white" font-size="8" font-family="sans-serif">Book Now</text>
+          <rect x="220" y="58" width="120" height="80" rx="8" fill="#FFF0CC"/>
+          <text x="260" y="105" font-size="30" font-family="sans-serif">🐕</text>
+        </svg>
+      </div>
+      <span class="project-badge">Web</span>
+      <div class="project-body">
+        <div class="project-title">Pawsom — Pet Services Website</div>
+        <div class="project-desc">Responsive multi-page website for a pet services business with clean, accessible design in HTML & CSS.</div>
+        <div class="project-tags">
+          <span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">Responsive</span>
+        </div>
+        <div class="project-arrow">→</div>
+      </div>
+    </div>
+
+    <!-- Card 4 -->
+    <div class="project-card reveal" onclick="openModal('sms')">
+      <div class="project-thumb" style="background:#EEF2FF;">
+        <svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg">
+          <rect x="30" y="15" width="340" height="170" rx="10" fill="#fff" stroke="#eee"/>
+          <rect x="30" y="15" width="90" height="170" rx="0" fill="#EEF2FF"/>
+          <rect x="30" y="15" width="90" height="170" rx="10"/>
+          <rect x="30" y="15" width="90" height="170" fill="#EEF2FF"/>
+          <text x="42" y="40" fill="#534AB7" font-size="9" font-family="sans-serif" font-weight="700">Student MS</text>
+          <rect x="38" y="50" width="74" height="16" rx="4" fill="#534AB7"/>
+          <text x="46" y="62" fill="white" font-size="8" font-family="sans-serif">Dashboard</text>
+          <text x="46" y="82" fill="#888" font-size="8" font-family="sans-serif">Students</text>
+          <text x="46" y="98" fill="#888" font-size="8" font-family="sans-serif">Courses</text>
+          <text x="46" y="114" fill="#888" font-size="8" font-family="sans-serif">Reports</text>
+          <text x="140" y="40" fill="#1A1814" font-size="11" font-family="sans-serif" font-weight="600">Student Records</text>
+          <rect x="135" y="50" width="220" height="1" fill="#eee"/>
+          <text x="140" y="68" fill="#888" font-size="8" font-family="sans-serif">Name</text>
+          <text x="220" y="68" fill="#888" font-size="8" font-family="sans-serif">ID</text>
+          <text x="290" y="68" fill="#888" font-size="8" font-family="sans-serif">Grade</text>
+          <text x="140" y="84" fill="#333" font-size="8" font-family="sans-serif">Ali Hassan</text>
+          <text x="220" y="84" fill="#333" font-size="8" font-family="sans-serif">SE-2401</text>
+          <text x="290" y="84" fill="#1D9E75" font-size="8" font-family="sans-serif">A</text>
+          <text x="140" y="100" fill="#333" font-size="8" font-family="sans-serif">Sara Ahmed</text>
+          <text x="220" y="100" fill="#333" font-size="8" font-family="sans-serif">SE-2402</text>
+          <text x="290" y="100" fill="#C8453A" font-size="8" font-family="sans-serif">B+</text>
+          <rect x="290" y="155" width="50" height="14" rx="7" fill="#534AB7"/>
+          <text x="299" y="165" fill="white" font-size="7" font-family="sans-serif">Add New</text>
+        </svg>
+      </div>
+      <span class="project-badge">Desktop App</span>
+      <div class="project-body">
+        <div class="project-title">Student Management System</div>
+        <div class="project-desc">Full CRUD desktop application with ADO.NET database connectivity and Windows Forms UI in C# and MySQL.</div>
+        <div class="project-tags">
+          <span class="tag">C#</span><span class="tag">WinForms</span><span class="tag">MySQL</span>
+        </div>
+        <div class="project-arrow">→</div>
+      </div>
+    </div>
+
+    <!-- Card 5 -->
+    <div class="project-card reveal reveal-delay-1" onclick="openModal('quiz')">
+      <div class="project-thumb" style="background:#F0F7FF;">
+        <svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg">
+          <rect x="80" y="20" width="240" height="160" rx="14" fill="#fff" stroke="#eee"/>
+          <text x="175" y="55" fill="#378ADD" font-size="20" font-family="sans-serif">🎮</text>
+          <text x="140" y="80" fill="#1A1814" font-size="12" font-family="sans-serif" font-weight="700">Quiz Master</text>
+          <text x="118" y="96" fill="#888" font-size="8" font-family="sans-serif">Q3: What does OOP stand for?</text>
+          <rect x="100" y="104" width="200" height="18" rx="6" fill="#EEF2FF"/>
+          <text x="116" y="117" fill="#534AB7" font-size="8" font-family="sans-serif">A. Object Oriented Programming ✓</text>
+          <rect x="100" y="128" width="200" height="18" rx="6" fill="#FEE"/>
+          <text x="116" y="141" fill="#C8453A" font-size="8" font-family="sans-serif">B. Open Object Protocol ✗</text>
+          <rect x="140" y="155" width="120" height="14" rx="7" fill="#378ADD"/>
+          <text x="165" y="166" fill="white" font-size="8" font-family="sans-serif">Next Question →</text>
+        </svg>
+      </div>
+      <span class="project-badge">OOP / C++</span>
+      <div class="project-body">
+        <div class="project-title">Quiz Game</div>
+        <div class="project-desc">Object-oriented console quiz game applying encapsulation, inheritance, and polymorphism in C++.</div>
+        <div class="project-tags">
+          <span class="tag">C++</span><span class="tag">OOP</span><span class="tag">Algorithms</span>
+        </div>
+        <div class="project-arrow">→</div>
+      </div>
+    </div>
+
+    <!-- Card 6 -->
+    <div class="project-card reveal reveal-delay-2" onclick="openModal('hanoi')">
+      <div class="project-thumb" style="background:#F5FFF8;">
+        <svg viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg">
+          <rect x="200" y="60" width="6" height="120" rx="3" fill="#ccc"/>
+          <rect x="80" y="60" width="6" height="120" rx="3" fill="#ccc"/>
+          <rect x="320" y="60" width="6" height="120" rx="3" fill="#ccc"/>
+          <rect x="30" y="175" width="340" height="6" rx="3" fill="#888"/>
+          <rect x="54" y="155" width="64" height="14" rx="7" fill="#C8453A" opacity="0.9"/>
+          <rect x="60" y="138" width="52" height="14" rx="7" fill="#E8B84B" opacity="0.9"/>
+          <rect x="66" y="121" width="40" height="14" rx="7" fill="#1D9E75" opacity="0.9"/>
+          <text x="155" y="110" fill="#888" font-size="9" font-family="sans-serif">[empty]</text>
+          <text x="305" y="110" fill="#888" font-size="9" font-family="sans-serif">[empty]</text>
+          <text x="68" y="40" fill="#1A1814" font-size="11" font-family="sans-serif" font-weight="600">Tower of Hanoi</text>
+          <text x="68" y="56" fill="#888" font-size="8" font-family="sans-serif">Recursive Python Solution</text>
+        </svg>
+      </div>
+      <span class="project-badge">Algorithm</span>
+      <div class="project-body">
+        <div class="project-title">Tower of Hanoi</div>
+        <div class="project-desc">Classic recursive algorithm implemented in Python demonstrating strong algorithmic thinking and problem-solving.</div>
+        <div class="project-tags">
+          <span class="tag">Python</span><span class="tag">Recursion</span><span class="tag">Algorithms</span>
+        </div>
+        <div class="project-arrow">→</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="section-tag reveal">How I Work</div>
+  <h2 class="section-title reveal">My Design <em>Process</em></h2>
+  <div class="process-steps reveal">
+    <div class="step">
+      <div class="step-num">01</div>
+      <div class="step-icon">🔍</div>
+      <div class="step-title">Discover & Research</div>
+      <div class="step-desc">Understanding users through empathy mapping, HCI principles, and competitive analysis before touching Figma.</div>
+    </div>
+    <div class="step">
+      <div class="step-num">02</div>
+      <div class="step-icon">✏️</div>
+      <div class="step-title">Wireframe & Structure</div>
+      <div class="step-desc">Low-fidelity wireframes and information architecture that prioritize user journeys over aesthetics.</div>
+    </div>
+    <div class="step">
+      <div class="step-num">03</div>
+      <div class="step-icon">🎨</div>
+      <div class="step-title">Design & Prototype</div>
+      <div class="step-desc">High-fidelity Figma prototypes with polished visual hierarchy, interaction design, and component systems.</div>
+    </div>
+    <div class="step">
+      <div class="step-num">04</div>
+      <div class="step-icon">🚀</div>
+      <div class="step-title">Test & Iterate</div>
+      <div class="step-desc">Usability testing, feedback loops, and iteration until the experience is frictionless and delightful.</div>
+    </div>
+  </div>
+</section>
+
+<!-- TOOLS -->
+<section id="tools">
+  <div class="section-tag reveal">Toolkit</div>
+  <h2 class="section-title reveal">Skills & <em>Tools</em></h2>
+  <div class="tools-grid">
+    <div class="tool-card reveal">
+      <div class="tool-icon">🎨</div>
+      <div class="tool-name">Figma</div>
+      <div class="tool-cat">Prototyping & Design</div>
+    </div>
+    <div class="tool-card reveal reveal-delay-1">
+      <div class="tool-icon">🧠</div>
+      <div class="tool-name">HCI Principles</div>
+      <div class="tool-cat">User Research</div>
+    </div>
+    <div class="tool-card reveal reveal-delay-2">
+      <div class="tool-icon">🐍</div>
+      <div class="tool-name">Python</div>
+      <div class="tool-cat">AI/ML & Scripting</div>
+    </div>
+    <div class="tool-card reveal">
+      <div class="tool-icon">⚙️</div>
+      <div class="tool-name">C++ / C#</div>
+      <div class="tool-cat">OOP & Desktop Apps</div>
+    </div>
+    <div class="tool-card reveal reveal-delay-1">
+      <div class="tool-icon">🌐</div>
+      <div class="tool-name">HTML & CSS</div>
+      <div class="tool-cat">Web Development</div>
+    </div>
+    <div class="tool-card reveal reveal-delay-2">
+      <div class="tool-icon">🗄️</div>
+      <div class="tool-name">MySQL</div>
+      <div class="tool-cat">Database Design</div>
+    </div>
+    <div class="tool-card reveal">
+      <div class="tool-icon">🤖</div>
+      <div class="tool-name">AI Tools</div>
+      <div class="tool-cat">Claude · ChatGPT · DeepSeek</div>
+    </div>
+    <div class="tool-card reveal reveal-delay-1">
+      <div class="tool-icon">🔌</div>
+      <div class="tool-name">Arduino</div>
+      <div class="tool-cat">Embedded Systems</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-left reveal">
+    <div class="section-tag">Get In Touch</div>
+    <h2 class="section-title">Let's create something <em>great</em></h2>
+    <p class="contact-intro">I'm actively looking for UI/UX design internships where I can contribute, learn, and grow. If you're working on something interesting, I'd love to talk.</p>
+    <div class="contact-links">
+      <a href="mailto:theawaisarif@gmail.com" class="contact-link">
+        <div class="contact-link-icon">📧</div>
+        theawaisarif@gmail.com
+      </a>
+      <a href="tel:+923498158658" class="contact-link">
+        <div class="contact-link-icon">📞</div>
+        (+92) 349 815 8658
+      </a>
+      <a href="#" class="contact-link">
+        <div class="contact-link-icon">📍</div>
+        Islamabad, Pakistan
+      </a>
+    </div>
+  </div>
+  <div class="contact-right reveal reveal-delay-2">
+    <div class="section-tag">Send a Message</div>
+    <div class="contact-form">
+      <div class="form-group">
+        <label class="form-label">Your Name</label>
+        <input type="text" class="form-input" placeholder="e.g. Sarah Khan">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Your Email</label>
+        <input type="email" class="form-input" placeholder="you@company.com">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Message</label>
+        <textarea class="form-textarea" placeholder="Tell me about the opportunity..."></textarea>
+      </div>
+      <button class="form-submit" onclick="submitForm(this)">Send Message →</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">Awais<span>.</span></div>
+  <div>Designed & built with care · Islamabad, Pakistan · 2025</div>
+  <div>Available for Internships 🟢</div>
+</footer>
+
+<!-- MODALS -->
+<div class="modal-overlay" id="modal-overlay" onclick="closeModal(event)">
+  <div class="modal" id="modal-box">
+    <div class="modal-header">
+      <div class="modal-title" id="modal-title"></div>
+      <button class="modal-close" onclick="closeModalDirect()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-screen" id="modal-screen"></div>
+      <p class="modal-desc" id="modal-desc"></p>
+      <div class="modal-outcomes">
+        <h4>Key Highlights</h4>
+        <ul id="modal-outcomes"></ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const projects = {
+  ecanteen: {
+    title: "E-Canteen System",
+    desc: "A digital canteen ordering interface designed end-to-end in Figma. Applied Nielsen's 10 usability heuristics, Fitts' Law for touch targets, and Gestalt principles for visual grouping. The system guides students from menu discovery to checkout with zero learning curve.",
+    outcomes: [
+      "Designed full user flow: browse → select → customize → checkout → confirmation",
+      "Applied HCI guidelines including feedback, error prevention, and consistency",
+      "Created responsive component library in Figma with auto-layout",
+      "Reduced hypothetical checkout steps from 7 to 3 through UX analysis"
+    ],
+    svg: `<svg viewBox="0 0 660 290" xmlns="http://www.w3.org/2000/svg">
+      <rect width="660" height="290" fill="#FFF0EE"/>
+      <rect x="20" y="15" width="620" height="260" rx="14" fill="white" stroke="#eee"/>
+      <rect x="20" y="15" width="620" height="46" rx="14" fill="#C8453A"/>
+      <rect x="20" y="47" width="620" height="14" fill="#C8453A"/>
+      <text x="44" y="45" fill="white" font-size="14" font-family="sans-serif" font-weight="700">🍽️  E-Canteen — Menu</text>
+      <text x="520" y="45" fill="rgba(255,255,255,0.7)" font-size="11" font-family="sans-serif">🛒 Cart (2)</text>
+      <rect x="40" y="80" width="130" height="100" rx="10" fill="#FFF0EE"/>
+      <rect x="46" y="86" width="118" height="60" rx="8" fill="#F5C0B8"/>
+      <text x="68" y="122" font-size="28" font-family="sans-serif">🍛</text>
+      <text x="50" y="158" fill="#1A1814" font-size="10" font-family="sans-serif" font-weight="600">Chicken Biryani</text>
+      <text x="50" y="172" fill="#888" font-size="9" font-family="sans-serif">Rs. 180</text>
+      <rect x="130" y="161" width="28" height="14" rx="7" fill="#C8453A"/>
+      <text x="138" y="172" fill="white" font-size="8" font-family="sans-serif">Add</text>
+      <rect x="190" y="80" width="130" height="100" rx="10" fill="#FFF0EE"/>
+      <rect x="196" y="86" width="118" height="60" rx="8" fill="#F5D8B8"/>
+      <text x="218" y="122" font-size="28" font-family="sans-serif">🍔</text>
+      <text x="200" y="158" fill="#1A1814" font-size="10" font-family="sans-serif" font-weight="600">Zinger Burger</text>
+      <text x="200" y="172" fill="#888" font-size="9" font-family="sans-serif">Rs. 220</text>
+      <rect x="280" y="161" width="28" height="14" rx="7" fill="#C8453A"/>
+      <text x="288" y="172" fill="white" font-size="8" font-family="sans-serif">Add</text>
+      <rect x="340" y="80" width="130" height="100" rx="10" fill="#FFF0EE" stroke="#C8453A" stroke-width="1.5"/>
+      <rect x="346" y="86" width="118" height="60" rx="8" fill="#B8E4D8"/>
+      <text x="368" y="122" font-size="28" font-family="sans-serif">🥗</text>
+      <text x="350" y="158" fill="#1A1814" font-size="10" font-family="sans-serif" font-weight="600">Caesar Salad</text>
+      <text x="350" y="172" fill="#888" font-size="9" font-family="sans-serif">Rs. 150</text>
+      <rect x="430" y="161" width="28" height="14" rx="7" fill="#1D9E75"/>
+      <text x="434" y="172" fill="white" font-size="7" font-family="sans-serif">✓ 1</text>
+      <rect x="490" y="75" width="130" height="175" rx="10" fill="#FFF8F8" stroke="#eee"/>
+      <text x="506" y="98" fill="#1A1814" font-size="10" font-family="sans-serif" font-weight="700">Your Order</text>
+      <rect x="500" y="106" width="110" height="1" fill="#eee"/>
+      <text x="506" y="122" fill="#444" font-size="8" font-family="sans-serif">Caesar Salad × 1</text>
+      <text x="566" y="122" fill="#888" font-size="8" font-family="sans-serif">Rs.150</text>
+      <text x="506" y="138" fill="#444" font-size="8" font-family="sans-serif">Biryani × 1</text>
+      <text x="566" y="138" fill="#888" font-size="8" font-family="sans-serif">Rs.180</text>
+      <rect x="500" y="148" width="110" height="1" fill="#eee"/>
+      <text x="506" y="162" fill="#1A1814" font-size="9" font-family="sans-serif" font-weight="600">Total</text>
+      <text x="556" y="162" fill="#C8453A" font-size="9" font-family="sans-serif" font-weight="700">Rs. 330</text>
+      <rect x="500" y="172" width="110" height="22" rx="11" fill="#C8453A"/>
+      <text x="530" y="187" fill="white" font-size="9" font-family="sans-serif" font-weight="600">Checkout →</text>
+    </svg>`
+  },
+  tutorly: {
+    title: "Tutorly Mobile App Prototype",
+    desc: "A complete mobile app prototype for a student tutoring platform, designed in Figma with multiple interactive screens. Focused on clear navigation hierarchy, intuitive onboarding, and an accessible visual system that works for diverse users.",
+    outcomes: [
+      "Designed 12+ interconnected Figma screens with interactive prototyping",
+      "Created consistent design system: colors, type scale, spacing, components",
+      "Applied Gestalt proximity principle for content grouping",
+      "Navigation follows iOS/Android conventions for zero learning curve"
+    ],
+    svg: `<svg viewBox="0 0 660 290" xmlns="http://www.w3.org/2000/svg">
+      <rect width="660" height="290" fill="#EEFAF4"/>
+      <rect x="80" y="10" width="150" height="270" rx="20" fill="white" stroke="#ddd"/>
+      <rect x="80" y="10" width="150" height="48" rx="20" fill="#1D9E75"/>
+      <rect x="80" y="44" width="150" height="14" fill="#1D9E75"/>
+      <text x="126" y="36" fill="white" font-size="12" font-family="sans-serif" font-weight="700">Tutorly</text>
+      <text x="98" y="72" fill="#888" font-size="8" font-family="sans-serif">Good morning, Awais 👋</text>
+      <rect x="92" y="80" width="126" height="36" rx="10" fill="#EEFAF4"/>
+      <text x="104" y="95" fill="#1D9E75" font-size="9" font-family="sans-serif" font-weight="600">📚 Continue Learning</text>
+      <text x="104" y="108" fill="#888" font-size="7.5" font-family="sans-serif">Calculus · 62% done</text>
+      <rect x="92" y="80" width="74" height="4" rx="2" fill="#eee"/>
+      <rect x="92" y="121" width="126" height="22" rx="6" fill="#F7F7F7"/>
+      <text x="100" y="136" fill="#888" font-size="8" font-family="sans-serif">🔍 Search tutors...</text>
+      <text x="94" y="158" fill="#1A1814" font-size="9" font-family="sans-serif" font-weight="600">Top Tutors</text>
+      <circle cx="106" cy="178" r="16" fill="#B8E4D8"/>
+      <text x="98" y="183" font-size="14" font-family="sans-serif">👨‍🏫</text>
+      <text x="94" y="200" fill="#444" font-size="7.5" font-family="sans-serif">Dr. Ali</text>
+      <text x="94" y="211" fill="#1D9E75" font-size="7" font-family="sans-serif">★ 4.9</text>
+      <circle cx="154" cy="178" r="16" fill="#F5D8B8"/>
+      <text x="146" y="183" font-size="14" font-family="sans-serif">👩‍🏫</text>
+      <text x="142" y="200" fill="#444" font-size="7.5" font-family="sans-serif">Ms. Sara</text>
+      <text x="142" y="211" fill="#1D9E75" font-size="7" font-family="sans-serif">★ 4.8</text>
+      <rect x="92" y="222" width="56" height="36" rx="8" fill="#EEFAF4"/>
+      <text x="106" y="243" font-size="16" font-family="sans-serif">🏠</text>
+      <text x="104" y="255" fill="#1D9E75" font-size="7" font-family="sans-serif">Home</text>
+      <rect x="154" y="222" width="56" height="36" rx="8" fill="#F7F7F7"/>
+      <text x="168" y="243" font-size="16" font-family="sans-serif">📅</text>
+      <text x="163" y="255" fill="#888" font-size="7" font-family="sans-serif">Schedule</text>
+
+      <rect x="260" y="10" width="150" height="270" rx="20" fill="white" stroke="#ddd"/>
+      <rect x="260" y="10" width="150" height="48" rx="20" fill="#1D9E75"/>
+      <rect x="260" y="44" width="150" height="14" fill="#1D9E75"/>
+      <text x="280" y="36" fill="white" font-size="10" font-family="sans-serif">← Dr. Ali Hassan</text>
+      <circle cx="335" cy="88" r="28" fill="#B8E4D8"/>
+      <text x="318" y="96" font-size="22" font-family="sans-serif">👨‍🏫</text>
+      <text x="310" y="128" fill="#1A1814" font-size="10" font-family="sans-serif" font-weight="700">Dr. Ali Hassan</text>
+      <text x="304" y="142" fill="#888" font-size="8" font-family="sans-serif">Mathematics · Physics</text>
+      <text x="312" y="156" fill="#E8B84B" font-size="9" font-family="sans-serif">★★★★★ 4.9</text>
+      <rect x="272" y="166" width="126" height="28" rx="14" fill="#1D9E75"/>
+      <text x="302" y="185" fill="white" font-size="9" font-family="sans-serif" font-weight="600">Book Session</text>
+      <text x="274" y="210" fill="#888" font-size="8" font-family="sans-serif">Available: Mon, Wed, Fri</text>
+      <text x="274" y="224" fill="#888" font-size="8" font-family="sans-serif">Rate: Rs. 500/hr</text>
+
+      <rect x="440" y="10" width="150" height="270" rx="20" fill="white" stroke="#ddd"/>
+      <rect x="440" y="10" width="150" height="48" rx="20" fill="#1D9E75"/>
+      <rect x="440" y="44" width="150" height="14" fill="#1D9E75"/>
+      <text x="474" y="36" fill="white" font-size="11" font-family="sans-serif">✓ Booked!</text>
+      <text x="490" y="90" font-size="36" font-family="sans-serif">🎉</text>
+      <text x="455" y="120" fill="#1D9E75" font-size="11" font-family="sans-serif" font-weight="700">Session Confirmed</text>
+      <text x="456" y="136" fill="#888" font-size="8" font-family="sans-serif">Dr. Ali · Wednesday 3PM</text>
+      <rect x="452" y="148" width="126" height="50" rx="10" fill="#EEFAF4"/>
+      <text x="468" y="166" fill="#444" font-size="8" font-family="sans-serif">📅 Wed, Jan 22 · 3:00 PM</text>
+      <text x="468" y="180" fill="#444" font-size="8" font-family="sans-serif">📍 Online via Zoom</text>
+      <text x="468" y="194" fill="#444" font-size="8" font-family="sans-serif">⏱ 60 minutes</text>
+      <rect x="452" y="210" width="126" height="26" rx="13" fill="#1D9E75"/>
+      <text x="474" y="228" fill="white" font-size="9" font-family="sans-serif">View My Sessions →</text>
+    </svg>`
+  },
+  pawsom: {
+    title: "Pawsom — Pet Services Website",
+    desc: "A responsive multi-page website for a fictional pet services business, designed and built using semantic HTML and CSS. Focused on accessibility, clean information architecture, and an inviting visual tone that builds trust for pet owners.",
+    outcomes: [
+      "Built fully responsive layout working across mobile, tablet, and desktop",
+      "Used semantic HTML5 for accessibility and SEO best practices",
+      "Implemented CSS Grid and Flexbox for modern layout",
+      "Designed warm, trustworthy visual identity for a service business"
+    ],
+    svg: `<svg viewBox="0 0 660 290" xmlns="http://www.w3.org/2000/svg">
+      <rect width="660" height="290" fill="#FFF8EE"/>
+      <rect x="20" y="15" width="620" height="260" rx="12" fill="white" stroke="#eee"/>
+      <rect x="20" y="15" width="620" height="48" fill="#E8B84B" rx="12"/>
+      <rect x="20" y="50" width="620" height="13" fill="#E8B84B"/>
+      <text x="44" y="44" fill="white" font-size="14" font-family="sans-serif" font-weight="800">🐾 Pawsom</text>
+      <text x="380" y="44" fill="rgba(255,255,255,0.85)" font-size="11" font-family="sans-serif">Services  About  Gallery  Contact</text>
+      <rect x="556" y="30" width="68" height="20" rx="10" fill="white"/>
+      <text x="568" y="44" fill="#E8B84B" font-size="9" font-family="sans-serif" font-weight="700">Book Now</text>
+      <text x="44" y="96" fill="#1A1814" font-size="20" font-family="sans-serif" font-weight="800">Premium Care for</text>
+      <text x="44" y="120" fill="#E8B84B" font-size="20" font-family="sans-serif" font-weight="800">Your Best Friend 🐾</text>
+      <text x="44" y="140" fill="#888" font-size="10" font-family="sans-serif">Grooming · Boarding · Vet Consultations · Training</text>
+      <rect x="44" y="152" width="90" height="24" rx="12" fill="#E8B84B"/>
+      <text x="62" y="168" fill="white" font-size="9" font-family="sans-serif" font-weight="700">Get Started →</text>
+      <rect x="150" y="152" width="90" height="24" rx="12" fill="transparent" stroke="#E8B84B" stroke-width="1.5"/>
+      <text x="168" y="168" fill="#E8B84B" font-size="9" font-family="sans-serif">Our Services</text>
+      <rect x="400" y="70" width="220" height="160" rx="10" fill="#FFF8EE"/>
+      <text x="480" y="155" font-size="70" font-family="sans-serif">🐕</text>
+      <rect x="44" y="200" width="120" height="56" rx="10" fill="#FFF8EE"/>
+      <text x="66" y="222" font-size="20" font-family="sans-serif">✂️</text>
+      <text x="56" y="240" fill="#1A1814" font-size="9" font-family="sans-serif" font-weight="600">Grooming</text>
+      <text x="56" y="252" fill="#888" font-size="7.5" font-family="sans-serif">From Rs. 800</text>
+      <rect x="178" y="200" width="120" height="56" rx="10" fill="#FFF8EE"/>
+      <text x="200" y="222" font-size="20" font-family="sans-serif">🏠</text>
+      <text x="190" y="240" fill="#1A1814" font-size="9" font-family="sans-serif" font-weight="600">Boarding</text>
+      <text x="190" y="252" fill="#888" font-size="7.5" font-family="sans-serif">From Rs. 1200/night</text>
+      <rect x="312" y="200" width="120" height="56" rx="10" fill="#FFF8EE"/>
+      <text x="334" y="222" font-size="20" font-family="sans-serif">💉</text>
+      <text x="324" y="240" fill="#1A1814" font-size="9" font-family="sans-serif" font-weight="600">Vet Consult</text>
+      <text x="324" y="252" fill="#888" font-size="7.5" font-family="sans-serif">From Rs. 500</text>
+    </svg>`
+  },
+  sms: {
+    title: "Student Management System",
+    desc: "A full-featured desktop application built in C# with Windows Forms and MySQL. Supports complete CRUD operations on student records, course enrollment, and grade management with a clean sidebar navigation system.",
+    outcomes: [
+      "Implemented full CRUD: Create, Read, Update, Delete on student records",
+      "Used ADO.NET for database connectivity with parameterized queries",
+      "Designed Windows Forms UI with DataGridView and custom styling",
+      "Implemented search and filter functionality for 1000+ records"
+    ],
+    svg: `<svg viewBox="0 0 660 290" xmlns="http://www.w3.org/2000/svg">
+      <rect width="660" height="290" fill="#EEF2FF"/>
+      <rect x="20" y="15" width="620" height="260" rx="10" fill="white" stroke="#eee"/>
+      <rect x="20" y="15" width="150" height="260" rx="10" fill="#F0F0FF"/>
+      <rect x="20" y="15" width="150" height="260" fill="#F0F0FF"/>
+      <rect x="20" y="15" width="10" height="260" fill="#F0F0FF"/>
+      <rect x="28" y="28" width="134" height="14" rx="4" fill="#534AB7"/>
+      <text x="38" y="39" fill="white" font-size="8" font-family="sans-serif" font-weight="700">STUDENT MS</text>
+      <rect x="28" y="50" width="134" height="22" rx="6" fill="#534AB7"/>
+      <text x="40" y="65" fill="white" font-size="9" font-family="sans-serif">📊 Dashboard</text>
+      <text x="40" y="86" fill="#888" font-size="9" font-family="sans-serif">👥 Students</text>
+      <text x="40" y="104" fill="#888" font-size="9" font-family="sans-serif">📚 Courses</text>
+      <text x="40" y="122" fill="#888" font-size="9" font-family="sans-serif">📋 Enrollment</text>
+      <text x="40" y="140" fill="#888" font-size="9" font-family="sans-serif">📈 Reports</text>
+      <text x="40" y="158" fill="#888" font-size="9" font-family="sans-serif">⚙️ Settings</text>
+      <rect x="28" y="258" width="134" height="1" fill="#ddd"/>
+      <text x="40" y="270" fill="#C8453A" font-size="8" font-family="sans-serif">🚪 Logout</text>
+      <text x="186" y="38" fill="#1A1814" font-size="12" font-family="sans-serif" font-weight="700">Student Records</text>
+      <rect x="186" y="48" width="434" height="1" fill="#eee"/>
+      <rect x="490" y="28" width="100" height="18" rx="9" fill="#534AB7"/>
+      <text x="508" y="41" fill="white" font-size="8" font-family="sans-serif">+ Add Student</text>
+      <rect x="186" y="56" width="200" height="18" rx="6" fill="#F7F7F7"/>
+      <text x="196" y="69" fill="#aaa" font-size="8" font-family="sans-serif">🔍 Search by name or ID...</text>
+      <text x="186" y="94" fill="#888" font-size="8" font-family="sans-serif">Name</text>
+      <text x="296" y="94" fill="#888" font-size="8" font-family="sans-serif">Student ID</text>
+      <text x="396" y="94" fill="#888" font-size="8" font-family="sans-serif">Course</text>
+      <text x="496" y="94" fill="#888" font-size="8" font-family="sans-serif">Grade</text>
+      <text x="566" y="94" fill="#888" font-size="8" font-family="sans-serif">Actions</text>
+      <rect x="180" y="98" width="440" height="1" fill="#eee"/>
+      <rect x="180" y="100" width="440" height="26" rx="4" fill="#F8F8FF"/>
+      <text x="186" y="117" fill="#333" font-size="9" font-family="sans-serif">Ali Hassan</text>
+      <text x="296" y="117" fill="#333" font-size="9" font-family="sans-serif">SE-2401</text>
+      <text x="396" y="117" fill="#333" font-size="9" font-family="sans-serif">Software Eng.</text>
+      <text x="496" y="117" fill="#1D9E75" font-size="9" font-family="sans-serif" font-weight="600">A (4.0)</text>
+      <text x="566" y="117" fill="#534AB7" font-size="8" font-family="sans-serif">Edit  Del</text>
+      <text x="186" y="143" fill="#333" font-size="9" font-family="sans-serif">Sara Ahmed</text>
+      <text x="296" y="143" fill="#333" font-size="9" font-family="sans-serif">SE-2402</text>
+      <text x="396" y="143" fill="#333" font-size="9" font-family="sans-serif">Software Eng.</text>
+      <text x="496" y="143" fill="#E8B84B" font-size="9" font-family="sans-serif" font-weight="600">B+ (3.5)</text>
+      <text x="566" y="143" fill="#534AB7" font-size="8" font-family="sans-serif">Edit  Del</text>
+      <rect x="180" y="150" width="440" height="1" fill="#eee"/>
+      <text x="186" y="169" fill="#333" font-size="9" font-family="sans-serif">Omar Sheikh</text>
+      <text x="296" y="169" fill="#333" font-size="9" font-family="sans-serif">SE-2403</text>
+      <text x="396" y="169" fill="#333" font-size="9" font-family="sans-serif">Software Eng.</text>
+      <text x="496" y="169" fill="#C8453A" font-size="9" font-family="sans-serif" font-weight="600">C (2.0)</text>
+      <text x="566" y="169" fill="#534AB7" font-size="8" font-family="sans-serif">Edit  Del</text>
+      <rect x="180" y="200" width="440" height="60" rx="8" fill="#EEF2FF"/>
+      <text x="196" y="222" fill="#534AB7" font-size="10" font-family="sans-serif" font-weight="700">Summary Stats</text>
+      <text x="196" y="240" fill="#444" font-size="9" font-family="sans-serif">Total Students: 48  ·  Avg GPA: 3.2  ·  Top Course: SE  ·  Pass Rate: 92%</text>
+    </svg>`
+  },
+  quiz: {
+    title: "Quiz Game (C++ OOP)",
+    desc: "A console-based quiz game demonstrating strong object-oriented design. Uses a class hierarchy where a base Question class is extended by MultipleChoiceQuestion and TrueFalseQuestion, showcasing inheritance and polymorphism in practice.",
+    outcomes: [
+      "Designed class hierarchy: Question → MCQ, TrueFalse using inheritance",
+      "Applied encapsulation for score tracking and question state",
+      "Implemented polymorphism via virtual display() and check() methods",
+      "Console UI with color-coded feedback for correct/wrong answers"
+    ],
+    svg: `<svg viewBox="0 0 660 290" xmlns="http://www.w3.org/2000/svg">
+      <rect width="660" height="290" fill="#1A1A2E"/>
+      <text x="30" y="36" fill="#7F77DD" font-size="11" font-family="monospace">// QuizGame.cpp — OOP Design</text>
+      <text x="30" y="56" fill="#534AB7" font-size="10" font-family="monospace">class</text><text x="82" y="56" fill="#E8B84B" font-size="10" font-family="monospace"> Question </text><text x="162" y="56" fill="white" font-size="10" font-family="monospace">{'{'}</text>
+      <text x="46" y="72" fill="#888" font-size="10" font-family="monospace">string text, explanation;</text>
+      <text x="46" y="88" fill="#888" font-size="10" font-family="monospace">int points;</text>
+      <text x="46" y="104" fill="#534AB7" font-size="10" font-family="monospace">virtual</text><text x="110" y="104" fill="#1D9E75" font-size="10" font-family="monospace"> void</text><text x="150" y="104" fill="white" font-size="10" font-family="monospace"> display() = 0;</text>
+      <text x="46" y="120" fill="#534AB7" font-size="10" font-family="monospace">virtual</text><text x="110" y="120" fill="#1D9E75" font-size="10" font-family="monospace"> bool</text><text x="150" y="120" fill="white" font-size="10" font-family="monospace"> check(string ans) = 0;</text>
+      <text x="30" y="136" fill="white" font-size="10" font-family="monospace">{'}'}</text>
+      <text x="30" y="156" fill="#534AB7" font-size="10" font-family="monospace">class</text><text x="82" y="156" fill="#E8B84B" font-size="10" font-family="monospace"> MCQQuestion</text><text x="200" y="156" fill="#534AB7" font-size="10" font-family="monospace"> : public</text><text x="262" y="156" fill="#E8B84B" font-size="10" font-family="monospace"> Question </text><text x="358" y="156" fill="white" font-size="10" font-family="monospace">{'{'}</text>
+      <text x="46" y="172" fill="#888" font-size="10" font-family="monospace">vector&lt;string&gt; options;</text>
+      <text x="46" y="188" fill="#888" font-size="10" font-family="monospace">char correctOpt;</text>
+      <text x="46" y="204" fill="#888" font-size="10" font-family="monospace">void display() override { ... }</text>
+      <text x="30" y="220" fill="white" font-size="10" font-family="monospace">{'}'}</text>
+
+      <rect x="370" y="30" width="260" height="240" rx="10" fill="#0D0D1A" stroke="#534AB7" stroke-width="1"/>
+      <text x="386" y="52" fill="#7F77DD" font-size="9" font-family="monospace">$ ./quiz_game</text>
+      <text x="386" y="70" fill="white" font-size="9" font-family="monospace">━━ Quiz Master ━━ Score: 2/2</text>
+      <text x="386" y="90" fill="#888" font-size="8.5" font-family="monospace">Q3: What does OOP stand for?</text>
+      <text x="386" y="108" fill="#888" font-size="8.5" font-family="monospace">A) Object Oriented Programming</text>
+      <text x="386" y="124" fill="#888" font-size="8.5" font-family="monospace">B) Open Object Protocol</text>
+      <text x="386" y="140" fill="#888" font-size="8.5" font-family="monospace">C) Operator Oriented Process</text>
+      <text x="386" y="156" fill="#888" font-size="8.5" font-family="monospace">D) Object Output Program</text>
+      <text x="386" y="176" fill="#E8B84B" font-size="8.5" font-family="monospace">Your answer: A</text>
+      <text x="386" y="194" fill="#1D9E75" font-size="8.5" font-family="monospace">✓ Correct! +10 points</text>
+      <text x="386" y="214" fill="#888" font-size="8.5" font-family="monospace">Total: 30/30 — Perfect Score!</text>
+      <rect x="386" y="224" width="100" height="18" rx="6" fill="#534AB7"/>
+      <text x="400" y="237" fill="white" font-size="8" font-family="monospace">Play Again? [Y/N]</text>
+    </svg>`
+  },
+  hanoi: {
+    title: "Tower of Hanoi (Python Recursion)",
+    desc: "An elegant recursive implementation of the Tower of Hanoi problem in Python, demonstrating mastery of recursive thinking and algorithmic problem-solving. Includes a step-by-step move visualizer and analysis of O(2^n - 1) time complexity.",
+    outcomes: [
+      "Solved in O(2^n - 1) moves with pure recursion — no loops",
+      "Implemented step-by-step move printer with peg state display",
+      "Added input validation and move counter for any disk count",
+      "Demonstrates understanding of call stack and recursive decomposition"
+    ],
+    svg: `<svg viewBox="0 0 660 290" xmlns="http://www.w3.org/2000/svg">
+      <rect width="660" height="290" fill="#F0FFF4"/>
+      <rect x="30" y="20" width="280" height="260" rx="12" fill="#1A2E1A"/>
+      <text x="46" y="44" fill="#63D68A" font-size="10" font-family="monospace">def</text><text x="76" y="44" fill="#E8B84B" font-size="10" font-family="monospace"> hanoi</text><text x="130" y="44" fill="white" font-size="10" font-family="monospace">(n, src, aux, dst):</text>
+      <text x="46" y="62" fill="#888" font-size="9" font-family="monospace">    if n == 0:</text>
+      <text x="46" y="78" fill="#888" font-size="9" font-family="monospace">        return</text>
+      <text x="46" y="98" fill="#888" font-size="9" font-family="monospace">    hanoi(n-1, src, dst, aux)</text>
+      <text x="46" y="116" fill="#1D9E75" font-size="9" font-family="monospace">    print(f"Move disk {'{n}'}"</text>
+      <text x="46" y="132" fill="#1D9E75" font-size="9" font-family="monospace">          f"from {'{src}'} → {'{dst}'}")</text>
+      <text x="46" y="152" fill="#888" font-size="9" font-family="monospace">    hanoi(n-1, aux, src, dst)</text>
+      <rect x="40" y="164" width="260" height="1" fill="#2A4A2A"/>
+      <text x="46" y="182" fill="#7F77DD" font-size="9" font-family="monospace"># Run: 3 disks</text>
+      <text x="46" y="198" fill="#E8B84B" font-size="9" font-family="monospace">hanoi(3, 'A', 'B', 'C')</text>
+      <rect x="40" y="208" width="260" height="1" fill="#2A4A2A"/>
+      <text x="46" y="224" fill="#63D68A" font-size="8.5" font-family="monospace">Move disk 1 from A → C</text>
+      <text x="46" y="238" fill="#63D68A" font-size="8.5" font-family="monospace">Move disk 2 from A → B</text>
+      <text x="46" y="252" fill="#63D68A" font-size="8.5" font-family="monospace">Move disk 3 from A → C</text>
+      <text x="46" y="266" fill="#888" font-size="8.5" font-family="monospace">7 total moves (2³-1)</text>
+
+      <rect x="336" y="20" width="300" height="260" rx="12" fill="white" stroke="#eee"/>
+      <text x="356" y="48" fill="#1A1814" font-size="11" font-family="sans-serif" font-weight="700">Tower of Hanoi Visualizer</text>
+      <text x="356" y="64" fill="#888" font-size="8" font-family="sans-serif">Step 4 of 7 · n=3 disks</text>
+      <line x1="390" y1="80" x2="390" y2="200" stroke="#ccc" stroke-width="3"/>
+      <line x1="486" y1="80" x2="486" y2="200" stroke="#ccc" stroke-width="3"/>
+      <line x1="582" y1="80" x2="582" y2="200" stroke="#ccc" stroke-width="3"/>
+      <rect x="346" y="198" width="300" height="5" rx="2.5" fill="#bbb"/>
+      <text x="378" y="216" fill="#888" font-size="9" font-family="sans-serif" text-anchor="middle">Peg A</text>
+      <text x="486" y="216" fill="#888" font-size="9" font-family="sans-serif" text-anchor="middle">Peg B</text>
+      <text x="582" y="216" fill="#888" font-size="9" font-family="sans-serif" text-anchor="middle">Peg C</text>
+      <rect x="358" y="183" width="64" height="14" rx="7" fill="#C8453A"/>
+      <rect x="354" y="166" width="72" height="14" rx="7" fill="#E8B84B"/>
+      <rect x="554" y="183" width="56" height="14" rx="7" fill="#1D9E75"/>
+      <text x="356" y="238" fill="#888" font-size="8" font-family="sans-serif">Time: O(2ⁿ-1)</text>
+      <text x="456" y="238" fill="#888" font-size="8" font-family="sans-serif">Space: O(n)</text>
+      <rect x="356" y="248" width="260" height="20" rx="6" fill="#F0F7FF"/>
+      <text x="370" y="262" fill="#534AB7" font-size="8" font-family="sans-serif">3 disks → 7 moves · 10 disks → 1,023 moves</text>
+    </svg>`
+  }
+};
+
+function openModal(id) {
+  const p = projects[id];
+  document.getElementById('modal-title').textContent = p.title;
+  document.getElementById('modal-desc').textContent = p.desc;
+  document.getElementById('modal-screen').innerHTML = p.svg;
+  const ul = document.getElementById('modal-outcomes');
+  ul.innerHTML = p.outcomes.map(o => `<li>${o}</li>`).join('');
+  document.getElementById('modal-overlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeModal(e) {
+  if (e.target === document.getElementById('modal-overlay')) closeModalDirect();
+}
+function closeModalDirect() {
+  document.getElementById('modal-overlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+// Custom cursor
+const cd = document.getElementById('cd');
+const cr = document.getElementById('cr');
+let mx = 0, my = 0, rx2 = 0, ry2 = 0;
+document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+function animCursor() {
+  cd.style.left = mx + 'px'; cd.style.top = my + 'px';
+  rx2 += (mx - rx2) * 0.15;
+  ry2 += (my - ry2) * 0.15;
+  cr.style.left = rx2 + 'px'; cr.style.top = ry2 + 'px';
+  requestAnimationFrame(animCursor);
+}
+animCursor();
+document.querySelectorAll('a, button, .project-card, .tool-card, .edu-card').forEach(el => {
+  el.addEventListener('mouseenter', () => { cr.style.width = '54px'; cr.style.height = '54px'; cd.style.opacity = '0'; });
+  el.addEventListener('mouseleave', () => { cr.style.width = '36px'; cr.style.height = '36px'; cd.style.opacity = '1'; });
+});
+
+// Scroll reveal
+const reveals = document.querySelectorAll('.reveal');
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1 });
+reveals.forEach(r => obs.observe(r));
+
+// Skill bar animation
+const skillObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.querySelectorAll('.skill-fill').forEach(f => {
+        f.style.width = f.dataset.w + '%';
+      });
+    }
+  });
+}, { threshold: 0.3 });
+const sg = document.getElementById('skills-grid');
+if (sg) skillObs.observe(sg);
+
+// Form submit — Formspree
+async function submitForm(btn) {
+  const form = btn.closest('.contact-form');
+  const name = form.querySelector('input[type="text"]').value.trim();
+  const email = form.querySelector('input[type="email"]').value.trim();
+  const message = form.querySelector('textarea').value.trim();
+
+  if (!name || !email || !message) {
+    btn.textContent = '⚠ Please fill all fields';
+    btn.style.background = '#E8B84B';
+    setTimeout(() => { btn.textContent = 'Send Message →'; btn.style.background = ''; }, 2500);
+    return;
+  }
+
+  btn.textContent = 'Sending...';
+  btn.disabled = true;
+
+  try {
+    const res = await fetch('https://formspree.io/f/xwvjvzqb', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({ name, email, message })
+    });
+
+    if (res.ok) {
+      btn.textContent = '✓ Message Sent!';
+      btn.style.background = '#1D9E75';
+      form.querySelector('input[type="text"]').value = '';
+      form.querySelector('input[type="email"]').value = '';
+      form.querySelector('textarea').value = '';
+      setTimeout(() => { btn.textContent = 'Send Message →'; btn.style.background = ''; btn.disabled = false; }, 4000);
+    } else {
+      throw new Error('Failed');
+    }
+  } catch {
+    btn.textContent = '✗ Failed — try email instead';
+    btn.style.background = '#C8453A';
+    btn.disabled = false;
+    setTimeout(() => { btn.textContent = 'Send Message →'; btn.style.background = ''; }, 3500);
+  }
+}
+</script>
+</body>
+</html>
